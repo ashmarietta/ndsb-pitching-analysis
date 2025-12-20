@@ -1,2 +1,8 @@
-# nd-softball-pitching-analysis
-This is a reproducible dataframe with pitch tendency data extracted from a Notre Dame softball fall scrimmage.
+# Softball Pitching Game Report
+This is a reproducible Streamlit application built originally from pitch tendency data from a Notre Dame softball fall scrimmage.
+The Streamlit application allows users to upload raw game data that will be consolidated into summary statistics, including total walks, strikeouts, on-base leadoff hitters, 1-2-3 innings, quality at-bats against, and outcomes in pitchers' counts.
+
+## How to Use:
+1. Fill in GAME_DATA sheet
+2. Upload file to app (https://ndsb-pitching.streamlit.app)
+3. Download Excel report with summary statistics
