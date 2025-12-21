@@ -3,7 +3,7 @@ This is a reproducible Streamlit application built originally from pitch tendenc
 The Streamlit application allows users to upload raw game data that will be consolidated into summary statistics, including total walks, strikeouts, on-base leadoff hitters, 1-2-3 innings, quality at-bats against, and outcomes in pitchers' counts.
 
 ## How to Use:
-1. Fill in GAME_DATA sheet (or use template attached in the repo)
+1. Fill in GAME_DATA sheet (or use the pitching_analysis_template in the repo)
 2. Upload file to app (https://ndsb-pitching.streamlit.app)
 3. Download Excel report with summary statistics
 
