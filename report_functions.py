@@ -1,4 +1,11 @@
 import pandas as pd
+def _require_leadoff(df):
+    if "leadoff" not in df.columns:
+        raise KeyError(
+            "Column 'leadoff' not found. "
+            "Did you forget to run prepare_game_data(df)?"
+        )
+
 def pitch_count_func(df):
     df = df.copy()
     df["pitch_count"] = (
@@ -49,6 +56,8 @@ def bts_ratio(df):
 
 def add_leadoff(df):
     df = df.copy()
+    df["leadoff"] = False
+    df = df.sort_values(["inning", "pitcher", "pitch_count"])
 
     first_batter = (
         df.groupby(["inning", "pitcher"])["batter_id"]
@@ -56,14 +65,12 @@ def add_leadoff(df):
         .reset_index()
     )
 
-    df = df.merge(
-        first_batter,
-        on=["inning", "pitcher", "batter_id"],
-        how="left"
-    )
-
-    df["leadoff"] = df["leadoff"].fillna(False)
-
+    df.loc[
+        df.set_index(["inning", "pitcher", "batter_id"]).index.isin(
+            first_batter.set_index(["inning", "pitcher", "batter_id"]).index
+        ),
+        "leadoff"
+    ] = True
     return df
 
 def quality_ab(df):
@@ -86,6 +93,7 @@ def outcomes_in_pitchers_counts(df):
     )
 
 def leadoff_runner_on(df):
+    _require_leadoff(df)
     return (
         df[df["leadoff"] & df["ab_result"].isin(["h", "bb", "hbp",'e','buh'])]
         .groupby("pitcher")
@@ -123,6 +131,7 @@ def first_pitch_strikes(df):
     )
 
 def inning_breakdown(df):
+    _require_leadoff(df)
     first_pitches = df[df["pitch_count"] == 1]
 
     summary = (
@@ -199,6 +208,7 @@ def pitcher_summary(df):
 
 def prepare_game_data(df):
     df = df.copy()
+    df["leadoff"] = False
     df = pitch_count_func(df)
     df = (
         df.groupby(["inning", "pitcher", "batter_id"], group_keys=False)

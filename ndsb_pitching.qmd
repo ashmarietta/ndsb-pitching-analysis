@@ -269,6 +269,7 @@ def inning_breakdown(df):
         .size()
         .reset_index(name="leadoff_on")
     )
+
     # merge everything
     for extra in [walks, strikeouts, qabs, leadoff_on]:
         summary = summary.merge(
