@@ -9,5 +9,5 @@ The Streamlit application allows users to upload raw game data that will be cons
 
 ## Pilot Use Case:
 1. Open the Streamlit app
-2. Upload the file 'sball_pitching_template.xlsx' to the app
+2. Upload the file 'sball_pitching_example.xlsx' to the app
 3. Generate report and download the test file to Excel
