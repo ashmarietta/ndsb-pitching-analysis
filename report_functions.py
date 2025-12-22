@@ -6,6 +6,16 @@ def _require_leadoff(df):
             "Did you forget to run prepare_game_data(df)?"
         )
 
+def pitchers_with_innings(df):
+    return (
+        df[["pitcher", "inning"]]
+        .dropna()
+        .drop_duplicates()
+        .groupby("pitcher")
+        .size()
+        .reset_index(name="innings_pitched")
+    )
+
 def pitch_count_func(df):
     df = df.copy()
     df["pitch_count"] = (
@@ -200,8 +210,16 @@ plevel_func = [
     qabs_against
 ]
 def pitcher_summary(df):
-    summary = total_walks(df)
-    for func in plevel_func[1:]:
+    summary = pitchers_with_innings(df)
+
+    for func in [
+        total_walks,
+        total_strikeouts,
+        first_pitch_strikes,
+        leadoff_runner_on,
+        one_two_three_innings,
+        qabs_against
+    ]:
         summary = summary.merge(func(df), on="pitcher", how="left")
 
     return summary.fillna(0)
